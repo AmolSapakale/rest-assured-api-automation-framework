@@ -15,6 +15,11 @@ on:
         options: [dev, test, uat]
         default: test
         required: true
+      suiteXmlFile:
+        description: 
+        type: choice
+        options: [testng.xml, smoke.xml, regression.xml]
+        required: true
 
 jobs:
   test:
