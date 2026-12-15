@@ -8,6 +8,7 @@ import org.hamcrest.Matchers;
 import static io.restassured.RestAssured.*;
 public class AuthTokenProvider {
 
+    private AuthTokenProvider(){}
 
     public static String generateAuthToken(LoginRoles loginRole) {
 

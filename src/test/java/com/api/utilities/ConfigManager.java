@@ -10,7 +10,7 @@ public final class ConfigManager {
     }
 
     private static Properties prop = new Properties();
-    private static String configPath = "config/config.properties";
+    private static String configPath = "";
     private static String env = "";
 
     static {
