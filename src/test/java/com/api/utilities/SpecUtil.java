@@ -59,7 +59,7 @@ public class SpecUtil {
                 .setBaseUri(getProperty("base_uri"))
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
-                .addHeader("Authorization",AuthTokenProvider.generateAuthToken(role))
+                .addHeader("Authorization", AuthTokenProvider.generateAuthToken(role))
                 .log(LogDetail.URI)
                 .log(LogDetail.METHOD)
                 .log(LogDetail.HEADERS)
@@ -69,6 +69,24 @@ public class SpecUtil {
         return requestSpecification;
 
 
+    }
+
+
+    public static RequestSpecification requestSpecWithAuthAndPayload(LoginRoles role, Object payload) {
+        //Takes care of common request sections for POST, PATCH, PUT since they require a payload
+        RequestSpecification requestSpecification = new RequestSpecBuilder()
+                .setBaseUri(getProperty("base_uri"))
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .setBody(payload)
+                .addHeader("Authorization", AuthTokenProvider.generateAuthToken(role))
+                .log(LogDetail.URI)
+                .log(LogDetail.METHOD)
+                .log(LogDetail.HEADERS)
+                .log(LogDetail.BODY)
+                .build();
+
+        return requestSpecification;
     }
 
 
