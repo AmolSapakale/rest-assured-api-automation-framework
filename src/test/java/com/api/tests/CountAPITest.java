@@ -1,8 +1,9 @@
 package com.api.tests;
 
-import com.api.constants.LoginRoles;
+import static com.api.constants.LoginRoles.*;
 import com.api.utilities.AuthTokenProvider;
 import com.api.utilities.ConfigManager;
+import com.api.utilities.SpecUtil;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
 import org.testng.annotations.Test;
@@ -15,18 +16,12 @@ public class CountAPITest {
     public void verifyCountAPIResponse() {
 
         given()
-                .baseUri(ConfigManager.getProperty("base_uri"))
-                .header("Authorization", AuthTokenProvider.generateAuthToken(LoginRoles.FRONT_DESK))
-                .log().uri()
-                .log().method()
-                .log().headers()
+                .spec(SpecUtil.requestSpecWithAuth(FRONT_DESK))
                 .when()
                 .get("/dashboard/count")
                 .then()
-                .log().all()
-                .statusCode(200)
+                .spec(SpecUtil.responseSpec(200))
                 .body("message", Matchers.equalTo("Success"))
-                .time(Matchers.lessThan(1500L))
                 .body("data", Matchers.notNullValue())
                 .body("data.size()", Matchers.equalTo(3))
                 .body("data.count", Matchers.everyItem(Matchers.greaterThanOrEqualTo(0)))
@@ -40,16 +35,11 @@ public class CountAPITest {
     @Test
     public void verifyCountAPIResponse_MissingAuthToken(){
         given()
-                .baseUri(ConfigManager.getProperty("base_uri"))
-                //.header("Authorization", AuthTokenProvider.generateAuthToken(LoginRoles.FRONT_DESK))
-                .log().uri()
-                .log().method()
-                .log().headers()
+                .spec(SpecUtil.requestSpec())
                 .when()
                 .get("/dashboard/count")
                 .then()
-                .log().all()
-                .statusCode(401);
+                .spec(SpecUtil.responseSpec(401));
     }
 
 

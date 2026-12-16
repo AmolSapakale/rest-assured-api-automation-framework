@@ -2,6 +2,7 @@ package com.api.tests;
 
 import com.api.pojo.UserCredentials;
 import com.api.utilities.AuthTokenProvider;
+import com.api.utilities.SpecUtil;
 import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
@@ -22,22 +23,14 @@ public class LoginAPITest {
                 "password"
         );
         Response response =  given()
-                                .baseUri(getProperty("base_uri"))
-                                .header("Content-Type", ContentType.JSON)
-                                .body(uc)
-                                .log().uri()
-                                .log().headers()
-                                .log().method()
-                                .log().body()
+                                    .spec(SpecUtil.requestSpec(uc))
                             .when()
-                                .post("login")
+                                    .post("login")
                              .then()
-                                .log().all()
-                                .statusCode(200)
-                .time(Matchers.lessThan(2000L))
-                .body("message",Matchers.equalTo("Success"))
-                .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema/post-response-schema.json"))
-                                .extract().response();
+                                    .spec(SpecUtil.responseSpec(200))
+                                    .body("message",Matchers.equalTo("Success"))
+                                    .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema/post-response-schema.json"))
+                                    .extract().response();
 
         System.out.println(response.asPrettyString());
         System.out.println(response.jsonPath().getString("bookingid"));
