@@ -1,7 +1,6 @@
 package com.api.utilities;
 
 import com.api.constants.LoginRoles;
-import com.api.pojo.UserCredentials;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.filter.log.LogDetail;
@@ -9,8 +8,6 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 import org.hamcrest.Matchers;
-
-import javax.management.relation.Role;
 
 import static com.api.utilities.ConfigManager.*;
 
