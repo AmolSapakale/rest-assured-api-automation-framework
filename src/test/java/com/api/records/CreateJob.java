@@ -1,6 +1,5 @@
-package com.api.pojo;
+package com.api.records;
 
-import java.util.Arrays;
 import java.util.List;
 
 public record CreateJob(

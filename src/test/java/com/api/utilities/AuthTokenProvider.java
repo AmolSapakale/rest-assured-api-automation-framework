@@ -1,7 +1,7 @@
 package com.api.utilities;
 
 import com.api.constants.LoginRoles;
-import com.api.pojo.UserCredentials;
+import com.api.records.UserCredentials;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.hamcrest.Matchers;
