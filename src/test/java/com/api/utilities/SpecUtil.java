@@ -1,7 +1,6 @@
 package com.api.utilities;
 
 import com.api.constants.LoginRoles;
-import com.api.pojo.UserCredentials;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.filter.log.LogDetail;
@@ -9,8 +8,6 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 import org.hamcrest.Matchers;
-
-import javax.management.relation.Role;
 
 import static com.api.utilities.ConfigManager.*;
 
@@ -59,7 +56,7 @@ public class SpecUtil {
                 .setBaseUri(getProperty("base_uri"))
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
-                .addHeader("Authorization",AuthTokenProvider.generateAuthToken(role))
+                .addHeader("Authorization", AuthTokenProvider.generateAuthToken(role))
                 .log(LogDetail.URI)
                 .log(LogDetail.METHOD)
                 .log(LogDetail.HEADERS)
@@ -69,6 +66,24 @@ public class SpecUtil {
         return requestSpecification;
 
 
+    }
+
+
+    public static RequestSpecification requestSpecWithAuthAndPayload(LoginRoles role, Object payload) {
+        //Takes care of common request sections for POST, PATCH, PUT since they require a payload
+        RequestSpecification requestSpecification = new RequestSpecBuilder()
+                .setBaseUri(getProperty("base_uri"))
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .setBody(payload)
+                .addHeader("Authorization", AuthTokenProvider.generateAuthToken(role))
+                .log(LogDetail.URI)
+                .log(LogDetail.METHOD)
+                .log(LogDetail.HEADERS)
+                .log(LogDetail.BODY)
+                .build();
+
+        return requestSpecification;
     }
 
 

@@ -1,15 +1,12 @@
 package com.api.tests;
 
-import com.api.pojo.UserCredentials;
-import com.api.utilities.AuthTokenProvider;
+import com.api.records.UserCredentials;
 import com.api.utilities.SpecUtil;
-import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 import org.hamcrest.Matchers;
 import org.testng.annotations.Test;
 import static io.restassured.RestAssured.*;
-import static com.api.utilities.ConfigManager.*;
 
 public class LoginAPITest {
 
